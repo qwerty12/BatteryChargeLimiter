@@ -85,24 +85,45 @@ object Utils {
             getCtrlDisabledData(context)
         }
 
-        val switchCommands: Array<String>
-        if (cfInitialized) {
-            switchCommands = arrayOf("echo \"$newState\" > $file")
-        } else {
-            cfInitialized = true
-            switchCommands = arrayOf(
-                "mount -o rw,remount $file", "chmod u+w $file",
-                "echo \"$newState\" > $file"
-            )
-        }
-
         if (alwaysWrite) {
-            Shell.cmd(switchCommands.joinToString(separator = " && ")).submit()
+            writeCtrlFile(file, newState)
         } else {
             Shell.cmd("cat $file").submit {
                 if (it.out.size == 0 || it.out[0] != newState) {
                     setChangePending()
-                    Shell.cmd(switchCommands.joinToString(separator = " && ")).submit()
+                    writeCtrlFile(file, newState)
+                }
+            }
+        }
+    }
+
+    /**
+     * Writes [newState] to the control [file] and reads it back.
+     *
+     * The preparation must not be chained to the write with `&&`: on sysfs
+     * `mount -o rw,remount <file>` can fail (the file is not a mount point), and
+     * with `&&` that skipped the `echo` as well, silently losing the first write
+     * of every process. The preparation is therefore run unconditionally with `;`
+     * and repeated until a write succeeds. Failures are logged, not swallowed.
+     */
+    private fun writeCtrlFile(file: String, newState: String) {
+        val write = "echo \"$newState\" > $file && cat $file"
+        val command = if (cfInitialized) {
+            write
+        } else {
+            "mount -o rw,remount $file 2>/dev/null; chmod u+w $file 2>/dev/null; $write"
+        }
+        Shell.cmd(command).submit { result ->
+            val written = result.out.lastOrNull()?.trim()
+            when {
+                !result.isSuccess -> Log.e(
+                    TAG, "Failed to write '$newState' to $file: " + result.err.joinToString(separator = " ")
+                )
+                else -> {
+                    cfInitialized = true
+                    if (written != newState) {
+                        Log.e(TAG, "Wrote '$newState' to $file but it reads back '$written'")
+                    }
                 }
             }
         }
