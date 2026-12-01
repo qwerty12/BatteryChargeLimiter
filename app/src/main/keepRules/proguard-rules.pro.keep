@@ -1,2 +1,0 @@
-# Most options are dropped: https://developer.android.com/topic/performance/app-optimization/global-options#legacy-options
--dontobfuscate
