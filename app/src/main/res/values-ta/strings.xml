@@ -2,8 +2,6 @@
 <resources>
     <string name="action_settings">அமைப்புகள்</string>
     <string name="source_code_title">சோர்ஸ் கோட்</string>
-    <string name="source_code" translatable="false"><a href="https://github.com/sriharshaarangi/BatteryChargeLimit">Source Code</a></string>
-    <string name="xda_thread" translatable="false"><a href="https://forum.xda-developers.com/android/apps-games/root-battery-charge-limit-t3557002/">XDA Thread</a></string>
     <string name="about">தகவல்</string>
     <string name="disable_charge_now">இப்போது சார்ஜை முடக்கு</string>
     <string name="limit_by_voltage">மின்னழுத்தத்தால் வரம்பு</string>
@@ -18,7 +16,6 @@
     <string name="issues">அறியப்பட்ட சிக்கல்கள்</string>
     <string name="auto_reset_stats">பேட்டரி புள்ளிவிவரங்களை தானாக மீட்டமைக்கவும்</string>
     <string name="reset_stats">பேட்டரி புள்ளிவிவரங்களை மீட்டமைக்கவும்</string>
-    <string name="disable">முடக்கு</string>
     <string name="disable_temporarily">தற்காலிகமாக முடக்கு</string>
     <string name="dismiss">நிராகரி</string>
     <string name="open_app">பயன்பாட்டைத் திறக்கவும்</string>
@@ -37,7 +34,6 @@
 
     <string name="please_wait">தயவுசெய்து காத்திருங்கள்…</string>
     <string name="maintaining_x_to_y">%1$d%% - %2$d%% வரை பராமரிக்கிறது</string>
-    <string name="maintaining_description">சாதனம் துண்டிக்கப்பட்டால், சேவையை முடக்கவும்</string>
     <string name="waiting_until_x">%1$d%% வரை சார்ஜ் செய்யப்படுகிறது</string>
     <string name="waiting_description">வரம்பை அடைந்ததும் பேட்டரி சார்ஜ் செய்வதை நிறுத்தும்</string>
     <string name="battery_info_C">U: %1$.3f V, T: %2$.1f &#8451;</string>

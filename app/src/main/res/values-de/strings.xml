@@ -13,7 +13,6 @@
     <string name="issues">BEKANNTE PROBLEME</string>
     <string name="auto_reset_stats">Batterie-Statistik automatisch zurücksetzen</string>
     <string name="reset_stats">Batterie-Statistik zurücksetzen</string>
-    <string name="disable">Abschalten</string>
     <string name="disable_temporarily">Temporär deaktivieren</string>
     <string name="dismiss">Verwerfen</string>
     <string name="open_app">Anwendung öffnen</string>
@@ -32,7 +31,6 @@
 
     <string name="please_wait">Bitte warten…</string>
     <string name="maintaining_x_to_y">Halte %1$d%% - %2$d%% WENN verbunden</string>
-    <string name="maintaining_description">Wenn das Gerät abgesteckt wird, Dienst abschalten</string>
     <string name="waiting_until_x">Warte bis %1$d%%</string>
     <string name="waiting_description">Die Batterie wird nicht mehr geladen sobald die Grenze erreicht ist</string>
     <string name="battery_info_C">U: %1$.3f V, T: %2$.1f ℃</string>

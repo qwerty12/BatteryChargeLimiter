@@ -13,7 +13,6 @@
     <string name="issues">PROBLEMAS CONHECIDOS</string>
     <string name="auto_reset_stats">Restaura automaticamente as estatísticas da bateria</string>
     <string name="reset_stats">Restaurar Estatísticas da Bateria</string>
-    <string name="disable">Desabilitar</string>
     <string name="open_app">Abrir App</string>
     <string name="file_data">(O arquivo de dados de controle aparecerá aqui)</string>
 
@@ -30,7 +29,6 @@
 
     <string name="please_wait">Por favor aguarde…</string>
     <string name="maintaining_x_to_y">Mantendo %1$d%% - %2$d%% SE conectado"</string>
-    <string name="maintaining_description">Se desconectar, desabilita o serviço</string>
     <string name="waiting_until_x">Carregando até %1$d%%</string>
     <string name="waiting_description">Battery will stop charging once limit is reached</string>
     <string name="battery_info_C">U: %1$.3f V, T: %2$.1f &#8451;</string>

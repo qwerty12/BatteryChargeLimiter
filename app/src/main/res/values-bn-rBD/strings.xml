@@ -10,7 +10,6 @@
     <string name="issues">জানা সমস্যা</string>
     <string name="auto_reset_stats">স্বয়ংক্রিয়ভাবে ব্যাটারি তত্ত্ব পুনঃস্থাপিত হবে</string>
     <string name="reset_stats">ব্যাটারি তত্ত্ব পুনঃস্থাপন</string>
-    <string name="disable">বন্ধ</string>
     <string name="open_app">অ্যাপ চালু</string>
 
     <string name="previously_started">পূর্বে শুরু হওয়া</string>
@@ -26,7 +25,6 @@
 
     <string name="please_wait">দয়া করে অপেক্ষা কর…</string>
     <string name="maintaining_x_to_y">%1$d%% - %2$d%% সীমা বজায় রাখছে।</string>
-    <string name="maintaining_description">চার্জার খুলে ফেললে, সার্ভিস বন্ধ কর</string>
     <string name="waiting_until_x">%1$d%% এর জন্য অপেক্ষমান</string>
     <string name="waiting_description">নির্ধারিত সীমায় পৌঁছলে ব্যাটারি চার্জ হওয়া বন্ধ করে দিবে</string>
     <string name="battery_info_C">ইউ: %1$.3f ভো., তা: %2$.1f &#8451;</string>

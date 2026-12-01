@@ -14,7 +14,6 @@
     <string name="issues">PROBLEME ŞTIUTE</string>
     <string name="auto_reset_stats">Resetează automat statistica bateriei</string>
     <string name="reset_stats">Resetează statistici baterie</string>
-    <string name="disable">Dezactivează</string>
     <string name="disable_temporarily">Dezactivează temporar</string>
     <string name="dismiss">Revocare</string>
     <string name="open_app">Deschide aplicaţia</string>
@@ -33,7 +32,6 @@
 
     <string name="please_wait">Te rog aşteaptă…</string>
     <string name="maintaining_x_to_y">Se menţine între %1$d%% - %2$d%%</string>
-    <string name="maintaining_description">Dacă dispozitivul este deconectat, dezactivează serviciul</string>
     <string name="waiting_until_x">Se încarcă până la %1$d%%</string>
     <string name="waiting_description">Bateria se ve opri din încărcat atunci când limita a fost atinsă</string>
     <string name="battery_info_C">U: %1$.3f V, T: %2$.1f &#8451;</string>

@@ -13,7 +13,6 @@
     <string name="issues">BEKENDE PROBLEMEN</string>
     <string name="auto_reset_stats">Batterijstatistieken automatisch resetten</string>
     <string name="reset_stats">Reset batterijstatistieken</string>
-    <string name="disable">Uitschakelen</string>
     <string name="disable_temporarily">Tijdelijk uitschakelen</string>
     <string name="dismiss">Annuleer</string>
     <string name="open_app">Applicatie Openen</string>
@@ -30,7 +29,6 @@
     <string name="please_wait">Wachten alstublieft…</string>
     <string name="waiting_until_x">Aan het opladen tot %1$d%%</string>
     <string name="waiting_description">Het opladen zal gestopt worden als het limiet wordt bereikt</string>
-    <string name="maintaining_description">Service uitschakelen zodra het apparaat losgekoppeld wordt</string>
     <string name="maintaining_x_to_y">Vasthouden van %1$d%% - %2$d%%</string>
     <string name="root_denied">App heeft geen ROOT-toegang of apparaat is niet geroot!</string>
     <string name="stats_reset_success">Reset van batterijstatistieken successvol</string>

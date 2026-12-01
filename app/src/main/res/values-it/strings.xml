@@ -13,7 +13,6 @@
     <string name="issues">PROBLEMI NOTI</string>
     <string name="auto_reset_stats">Reset automatico "Battery Stats"</string>
     <string name="reset_stats">Reset "Battery Stats"</string>
-    <string name="disable">Disabilita</string>
     <string name="disable_temporarily">Disabilita temporaneamente</string>
     <string name="dismiss">Annulla</string>
     <string name="open_app">Apri App</string>
@@ -32,7 +31,6 @@
 
     <string name="please_wait">Attendere…</string>
     <string name="maintaining_x_to_y">In mantenimento tra %1$d%% - %2$d%%</string>
-    <string name="maintaining_description">Se il dispositivo viene staccato, disabilita il servizio</string>
     <string name="waiting_until_x">In carica fino al %1$d%%</string>
     <string name="waiting_description">La batteria smette di ricaricarsi quando il limite è stato raggiunto</string>
     <string name="battery_info_C">U: %1$.3f V, T: %2$.1f &#8451;</string>

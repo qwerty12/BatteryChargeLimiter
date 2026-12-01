@@ -13,7 +13,6 @@
     <string name="issues">ИЗВЕСТНЫ ПРОБЛЕМЫ</string>
     <string name="auto_reset_stats">Автоматически сбрасывать статистику аккумулятора</string>
     <string name="reset_stats">Сбросить статистику аккумулятора</string>
-    <string name="disable">Отключить</string>
     <string name="open_app">Открыть приложение</string>
     <string name="file_data">(Данные управляющего файла появятся здесь)</string>
 
@@ -30,7 +29,6 @@
 
     <string name="please_wait">Пожалуйста подождите…</string>
     <string name="maintaining_x_to_y">Поддержание заряда с %1$d%% до %2$d%%</string>
-    <string name="maintaining_description">Если устройство отключено от сети, отключите сервис.</string>
     <string name="waiting_until_x">Зарядка до %1$d%%</string>
     <string name="waiting_description">Аккумулятор перестанет заряжатся после достижения лимита.</string>
     <string name="battery_info_C">U: %1$.3f V, T: %2$.1f &#8451;</string>
