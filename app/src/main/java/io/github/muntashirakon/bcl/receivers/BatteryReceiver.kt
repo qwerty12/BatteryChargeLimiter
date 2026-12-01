@@ -12,7 +12,6 @@ import io.github.muntashirakon.bcl.Constants.MAX_BACK_OFF_TIME
 import io.github.muntashirakon.bcl.Constants.MIN
 import io.github.muntashirakon.bcl.Constants.NOTIF_CHARGE
 import io.github.muntashirakon.bcl.Constants.NOTIF_MAINTAIN
-import io.github.muntashirakon.bcl.Constants.POWER_CHANGE_TOLERANCE_MS
 import io.github.muntashirakon.bcl.Constants.SETTINGS
 import io.github.muntashirakon.bcl.ForegroundService
 import io.github.muntashirakon.bcl.R
@@ -87,21 +86,6 @@ class BatteryReceiver(private val service: ForegroundService) : BroadcastReceive
         return oldState != newState
     }
 
-    /**
-     * If battery should be charging, but there's no power supply, stop the service.
-     * NOT to be called if charging is expected to be disabled!
-     */
-    private fun stopIfUnplugged() {
-        // save the state that caused this function call
-        val triggerState = lastState
-        handler.postDelayed({
-            // continue only if the state didn't change in the meantime
-            if (triggerState == lastState && !Utils.isPhonePluggedIn(service)) {
-                Utils.stopService(service, false)
-            }
-        }, POWER_CHANGE_TOLERANCE_MS)
-    }
-
     override fun onReceive(context: Context, intent: Intent) {
         // ignore events while trying to fix charging state, see below
         if (Utils.isChangePending(backOffTime * 2)) {
@@ -127,7 +111,6 @@ class BatteryReceiver(private val service: ForegroundService) : BroadcastReceive
                 service.setNotificationTitle(service.getString(R.string.waiting_until_x, limitPercentage))
                 service.setNotificationIcon(NOTIF_CHARGE)
                 service.setNotificationActionText(service.getString(R.string.disable_temporarily))
-                stopIfUnplugged()
             }
         } else if (batteryLevel >= limitPercentage) {
             if (switchState(CHARGE_STOP)) {
@@ -176,7 +159,6 @@ class BatteryReceiver(private val service: ForegroundService) : BroadcastReceive
                 service.setNotificationTitle(service.getString(R.string.waiting_until_x, limitPercentage))
                 service.setNotificationActionText(service.getString(R.string.disable_temporarily))
                 Utils.changeState(service, Utils.CHARGE_ON)
-                stopIfUnplugged()
             }
         }
 
