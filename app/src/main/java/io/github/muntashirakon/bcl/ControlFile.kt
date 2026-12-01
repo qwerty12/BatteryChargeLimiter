@@ -1,37 +1,28 @@
 package io.github.muntashirakon.bcl
 
-import androidx.annotation.Keep
 import androidx.annotation.WorkerThread
 import com.topjohnwu.superuser.Shell
+import org.json.JSONObject
 
 /**
  * Created by Michael on 31.03.2017.
  *
- * This is a pojo class representing known control files.
- * The private members are populated by the GSON library.
- * The "Keep" annotation makes ProGuard ignore those fields instead of optimizing them away.
+ * A known control file, parsed from res/raw/control_files.json.
+ *
+ * file, chargeOn and chargeOff are required: without them the entry can't work. The rest is
+ * cosmetic or has a default.
  */
-class ControlFile {
+class ControlFile(json: JSONObject) {
 
-    @Keep
-    val file: String? = null
-    @Keep
-    val label: String? = null
-    @Keep
-    val details: String? = null
-    @Keep
-    val chargeOn: String? = null
-    @Keep
-    val chargeOff: String? = null
-    @Keep
-    val experimental: Boolean? = false
-    @Keep
-    val order: Int? = 0
-    @Keep
-    val issues: Boolean? = false
-    @Transient
+    val file: String = json.getString("file")
+    val label: String = json.optString("label", "")
+    val details: String = json.optString("details", "")
+    val chargeOn: String = json.getString("chargeOn")
+    val chargeOff: String = json.getString("chargeOff")
+    val experimental: Boolean = json.optBoolean("experimental", false)
+    val order: Int = json.optInt("order", 0)
+    val issues: Boolean = json.optBoolean("issues", false)
     private var checked = false
-    @Transient
     private var valid = false
 
     val isValid: Boolean
@@ -45,7 +36,7 @@ class ControlFile {
     @WorkerThread
     fun validate() {
         if (!checked) {
-            valid = Shell.cmd("test -e ${file!!}").exec().isSuccess
+            valid = Shell.cmd("test -e $file").exec().isSuccess
             checked = true
         }
     }

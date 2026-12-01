@@ -2,14 +2,12 @@
 agp = "9.5.3"
 core = "5.2.2"
 coreSplashscreen = "1.0.1"
-gson = "2.10.1"
 material = "1.12.0"
 preference = "1.2.1"
 
 [libraries]
 core = { module = "com.github.topjohnwu.libsu:core", version.ref = "core" }
 core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
-gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 material = { module = "com.google.android.material:material", version.ref = "material" }
 preference = { module = "androidx.preference:preference", version.ref = "preference" }
 

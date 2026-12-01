@@ -1,14 +1,2 @@
 # Most options are dropped: https://developer.android.com/topic/performance/app-optimization/global-options#legacy-options
--keep class com.google.gson.reflect.TypeToken { *; }
--keep class * extends com.google.gson.reflect.TypeToken
-
--keepattributes Signature
--keepclassmembers class * {
-  @com.google.gson.annotations.SerializedName <fields>;
-}
-
--keep class io.github.muntashirakon.bcl.ControlFile {
-   *;
-}
-
 -dontobfuscate

@@ -74,8 +74,8 @@ class ControlFileDialogFragmentCompat : PreferenceDialogFragmentCompat() {
             h.label!!.tag = cf
             h.label!!.isChecked = cf.file == default
             h.details!!.text = cf.details
-            h.experimental!!.visibility = if (cf.experimental!!) View.VISIBLE else View.GONE
-            h.issues!!.visibility = if (cf.issues!!) View.VISIBLE else View.GONE
+            h.experimental!!.visibility = if (cf.experimental) View.VISIBLE else View.GONE
+            h.issues!!.visibility = if (cf.issues) View.VISIBLE else View.GONE
 
             return convertView
         }

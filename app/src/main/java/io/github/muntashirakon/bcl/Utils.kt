@@ -20,8 +20,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.preference.PreferenceManager
 import com.google.android.material.internal.ViewUtils.doOnApplyWindowInsets
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import com.topjohnwu.superuser.Shell
 import io.github.muntashirakon.bcl.Constants.CHARGE_LIMIT_ENABLED
 import io.github.muntashirakon.bcl.Constants.CHARGE_OFF_KEY
@@ -37,10 +35,9 @@ import io.github.muntashirakon.bcl.Constants.NOTIFICATION_LIVE
 import io.github.muntashirakon.bcl.Constants.SETTINGS
 import io.github.muntashirakon.bcl.activities.MainActivity
 import io.github.muntashirakon.bcl.settings.PrefsFragment
-import java.io.InputStreamReader
-import java.nio.charset.Charset
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import org.json.JSONArray
 
 
 object Utils {
@@ -133,14 +130,11 @@ object Utils {
     fun getCtrlFiles(context: Context): List<ControlFile> {
         if (ctrlFiles == null) {
             try {
-                val r = InputStreamReader(
-                    context.resources.openRawResource(R.raw.control_files),
-                    Charset.forName("UTF-8")
-                )
-                val type = object : TypeToken<List<ControlFile>>() {}.type
-                ctrlFiles = Gson().fromJson<List<ControlFile>>(r, type)!!.sortedWith(compareBy(
-                    { it.order }, { it.issues }, { it.experimental }, { it.file })
-                )
+                val json = context.resources.openRawResource(R.raw.control_files)
+                    .bufferedReader().use { it.readText() }
+                val array = JSONArray(json)
+                ctrlFiles = List(array.length()) { ControlFile(array.getJSONObject(it)) }
+                    .sortedWith(compareBy({ it.order }, { it.issues }, { it.experimental }, { it.file }))
             } catch (e: Exception) {
                 Log.wtf(context.javaClass.simpleName, e)
                 return emptyList()

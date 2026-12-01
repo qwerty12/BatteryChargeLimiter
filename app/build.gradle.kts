@@ -69,5 +69,4 @@ dependencies {
     implementation(libs.core.splashscreen)
     implementation(libs.preference)
     implementation(libs.core)
-    implementation(libs.gson)
 }
