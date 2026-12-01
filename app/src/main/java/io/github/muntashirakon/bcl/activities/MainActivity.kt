@@ -22,7 +22,7 @@ import io.github.muntashirakon.bcl.Utils
 import io.github.muntashirakon.bcl.settings.CtrlFileHelper
 import io.github.muntashirakon.bcl.settings.PrefsFragment
 import io.github.muntashirakon.bcl.settings.SettingsActivity
-import java.util.*
+import java.util.Locale
 
 
 class MainActivity : AppCompatActivity() {

@@ -1,6 +1,10 @@
 package io.github.muntashirakon.bcl.receivers
 
-import android.content.*
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.SharedPreferences
 import android.os.BatteryManager
 import android.os.Handler
 import android.os.Looper
@@ -44,7 +48,9 @@ class BatteryReceiver(private val service: ForegroundService) : BroadcastReceive
                     service.setNotificationContentText(
                         Utils.getBatteryInfo(
                             service,
-                            service.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))!!,
+                            service.registerReceiver(null,
+                                IntentFilter(Intent.ACTION_BATTERY_CHANGED)
+                            )!!,
                             useFahrenheit
                         )
                     )
