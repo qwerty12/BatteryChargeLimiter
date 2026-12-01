@@ -11,6 +11,10 @@ import io.github.muntashirakon.bcl.Utils
 object CtrlFileHelper {
 
     fun validateFiles(context: Context, callback: Runnable?) {
+        if (Utils.areCtrlFilesChecked()) {
+            callback?.run()
+            return
+        }
         val handler = Handler(Looper.getMainLooper())
         val padding = (24 * context.resources.displayMetrics.density).toInt()
         val spinner = FrameLayout(context).apply {

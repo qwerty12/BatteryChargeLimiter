@@ -25,6 +25,9 @@ class ControlFile(json: JSONObject) {
     private var checked = false
     private var valid = false
 
+    val isChecked: Boolean
+        get() = checked
+
     val isValid: Boolean
         get() {
             if (!checked) {

@@ -143,6 +143,9 @@ object Utils {
         return ctrlFiles!!
     }
 
+    /** True once every control file has been validated, i.e. [validateCtrlFiles] would do nothing. */
+    fun areCtrlFilesChecked(): Boolean = ctrlFiles?.all { it.isChecked } == true
+
     @WorkerThread
     fun validateCtrlFiles(context: Context) {
         for (cf in getCtrlFiles(context)) {
