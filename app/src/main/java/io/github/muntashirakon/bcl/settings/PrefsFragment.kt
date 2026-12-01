@@ -91,6 +91,9 @@ class PrefsFragment : PreferenceFragmentCompat() {
         }
     }
 
+    // PreferenceDialogFragmentCompat still looks up its preference through the target fragment,
+    // and androidx.preference 1.2.x offers no replacement for setTargetFragment().
+    @Suppress("DEPRECATION")
     private fun openControlFileDialogFragment(dialogFragment: DialogFragment) {
         CtrlFileHelper.validateFiles(requireContext()) {
             dialogFragment.setTargetFragment(this, 0)

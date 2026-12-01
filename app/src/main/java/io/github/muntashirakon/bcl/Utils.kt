@@ -227,6 +227,13 @@ object Utils {
         settings.edit().putInt(LIMIT, limit).putInt(MIN, min).apply()
     }
 
+    /**
+     * The new limit may arrive as a string (--es) or as an int (--ei). The type isn't known in
+     * advance and the untyped getter is the only one that accepts both.
+     */
+    @Suppress("DEPRECATION")
+    fun getLimitExtra(intent: Intent): Any? = intent.extras?.get(Intent.EXTRA_TEXT)
+
     fun handleLimitChange(context: Context, newLimit: Any?) {
         try {
             if (newLimit == null) {
