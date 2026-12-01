@@ -8,17 +8,15 @@ import androidx.preference.DialogPreference
 @Keep
 class ControlFilePreference(context: Context, attrs: AttributeSet?) : DialogPreference(context, attrs) {
 
-    private lateinit var controlFile: String
-
     init {
         positiveButtonText = null
     }
 
-    override fun onSetInitialValue(defaultValue: Any?) {
-        controlFile = getPersistedString(null)
-    }
-
+    /**
+     * Read from the preferences every time: Utils.setCtrlFile() writes the new value straight to
+     * SharedPreferences, so a copy cached when the preference was attached goes stale.
+     */
     fun getCurrentControlFile(): String {
-        return controlFile
+        return getPersistedString("")
     }
 }
