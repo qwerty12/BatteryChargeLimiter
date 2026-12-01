@@ -61,6 +61,7 @@ android {
 
     lint {
         abortOnError = false
+        disable += "UseKtx"
     }
 }
 

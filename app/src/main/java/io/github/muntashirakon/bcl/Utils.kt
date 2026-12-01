@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.os.BatteryManager
 import android.os.Bundle
@@ -86,7 +85,7 @@ object Utils {
             writeCtrlFile(file, newState)
         } else {
             Shell.cmd("cat $file").submit {
-                if (it.out.size == 0 || it.out[0] != newState) {
+                if (it.out.isEmpty() || it.out[0] != newState) {
                     setChangePending()
                     writeCtrlFile(file, newState)
                 }
@@ -164,16 +163,6 @@ object Utils {
             .putString(CHARGE_OFF_KEY, cf.chargeOff).apply()
         //Respawn the service if necessary
         startServiceIfLimitEnabled(context)
-    }
-
-    fun isPhonePluggedIn(context: Context): Boolean {
-        val batteryIntent = context.applicationContext.registerReceiver(
-            null,
-            IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-        )!!
-        return (batteryIntent.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
-                == BatteryManager.BATTERY_STATUS_CHARGING
-                || batteryIntent.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1) > 0)
     }
 
     fun getBatteryLevel(batteryIntent: Intent): Int {
@@ -412,7 +401,7 @@ object Utils {
     fun getCurrentVoltageThresholdAsync(context: Context, handler: Handler?) {
         val voltageFile = getVoltageFile()
         Shell.cmd("cat $voltageFile").submit {
-            if (it.out.size == 0) return@submit
+            if (it.out.isEmpty()) return@submit
             val voltage = it.out[0]
             val sharedPrefs = getSettings(context)
             if (sharedPrefs.getString(Constants.DEFAULT_VOLTAGE_LIMIT, null) == null) {

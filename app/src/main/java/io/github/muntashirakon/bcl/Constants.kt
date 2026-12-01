@@ -23,8 +23,6 @@ object Constants {
     const val CHARGE_LIMIT_ENABLED = "enable"
     const val DISABLE_CHARGE_NOW = "disable_charge_now"
     const val NOTIFICATION_LIVE = "notificationLive"
-    const val AUTO_RESET_STATS = "auto_reset_stats"
-    const val NOTIFICATION_SOUND = "notificationSound"
 
     const val LIMIT_BY_VOLTAGE = "limit_by_voltage"
     const val DEFAULT_VOLTAGE_LIMIT = "default_voltage_limit"
@@ -49,10 +47,10 @@ object Constants {
     const val NOTIF_MAINTAIN = "ic_maintain"
     const val NOTIF_CHARGE = "ic_charge"
 
-    const val INTENT_TOGGLE_ACTION = BuildConfig.APPLICATION_ID + ".action.TOGGLE"
-    const val INTENT_DISABLE_ACTION = BuildConfig.APPLICATION_ID + ".action.DISABLE"
-    const val INTENT_CHANGE_LIMIT_ACTION = BuildConfig.APPLICATION_ID + ".action.CHANGE_LIMIT"
-    const val FOREGROUND_SERVICE_NOTIFICATION_CHANNEL_ID = BuildConfig.APPLICATION_ID + ".action.FOREGROUND_SERVICE"
+    const val INTENT_TOGGLE_ACTION: String = BuildConfig.APPLICATION_ID + ".action.TOGGLE"
+    const val INTENT_DISABLE_ACTION: String = BuildConfig.APPLICATION_ID + ".action.DISABLE"
+    const val INTENT_CHANGE_LIMIT_ACTION: String = BuildConfig.APPLICATION_ID + ".action.CHANGE_LIMIT"
+    const val FOREGROUND_SERVICE_NOTIFICATION_CHANNEL_ID: String = BuildConfig.APPLICATION_ID + ".action.FOREGROUND_SERVICE"
 
     const val SAVED_PATH_DATA = "saved_ctrl_path_data"
     const val SAVED_ENABLED_DATA = "saved_ctrl_enabled_data"

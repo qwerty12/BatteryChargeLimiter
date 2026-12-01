@@ -59,10 +59,8 @@ class PrefsFragment : PreferenceFragmentCompat() {
                 ctrlFilePreference.isEnabled = false
                 ctrlFileSetupPreference.isEnabled = true
             } else {
-                if (!newValue) {
-                    ctrlFilePreference.isEnabled = true
-                    ctrlFileSetupPreference.isEnabled = false
-                }
+                ctrlFilePreference.isEnabled = true
+                ctrlFileSetupPreference.isEnabled = false
             }
             true
         }
