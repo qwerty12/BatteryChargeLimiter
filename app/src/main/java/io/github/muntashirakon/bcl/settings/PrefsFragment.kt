@@ -42,8 +42,6 @@ class PrefsFragment : PreferenceFragmentCompat() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.preferences)
 
-        setHasOptionsMenu(true)
-
         val theme: ListPreference = findPreference("theme")!!
         val customCtrlFileDataSwitch: SwitchPreferenceCompat = findPreference("custom_ctrl_file_data")!!
         val ctrlFilePreference: ControlFilePreference = findPreference("control_file")!!

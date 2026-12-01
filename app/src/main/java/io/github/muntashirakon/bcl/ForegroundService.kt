@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.media.RingtoneManager
-import android.os.Build
 import android.os.IBinder
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationChannelCompat
@@ -89,13 +88,12 @@ class ForegroundService : Service() {
 
     fun setNotificationActionText(actionText: String) {
         mNotifyBuilder.clearActions()
-        val flagImmutable: Int = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
-        val pendingIntentOpenApp = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), flagImmutable)
+        val pendingIntentOpenApp = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val pendingIntentDisable = PendingIntent.getBroadcast(
             this,
             0,
             Intent(this, ControlBatteryChargeReceiver::class.java).setAction(INTENT_DISABLE_ACTION),
-            PendingIntent.FLAG_UPDATE_CURRENT or flagImmutable
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         mNotifyBuilder.addAction(0, actionText, pendingIntentDisable)
             .addAction(0, getString(R.string.open_app), pendingIntentOpenApp)

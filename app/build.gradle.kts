@@ -10,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId = "io.github.muntashirakon.bcl"
-        minSdk = 21
+        minSdk = 23
         targetSdk = 37
         versionCode = 27
         versionName = "1.1.0"
