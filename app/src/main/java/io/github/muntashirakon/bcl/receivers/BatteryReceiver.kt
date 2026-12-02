@@ -16,6 +16,7 @@ import io.github.muntashirakon.bcl.Constants.MAX_BACK_OFF_TIME
 import io.github.muntashirakon.bcl.Constants.MIN
 import io.github.muntashirakon.bcl.Constants.NOTIF_CHARGE
 import io.github.muntashirakon.bcl.Constants.NOTIF_MAINTAIN
+import io.github.muntashirakon.bcl.Constants.POWER_CHANGE_TOLERANCE_MS
 import io.github.muntashirakon.bcl.Constants.SETTINGS
 import io.github.muntashirakon.bcl.ForegroundService
 import io.github.muntashirakon.bcl.R
@@ -33,6 +34,7 @@ class BatteryReceiver(private val service: ForegroundService) : BroadcastReceive
     private var chargedToLimit = false
     private var useFahrenheit = false
     private var lastState = -1
+    private var wasPlugged: Boolean? = null
     private var limitPercentage: Int = 0
     private var rechargePercentage: Int = 0
     private val prefs = Utils.getPrefs(service.baseContext)
@@ -93,6 +95,8 @@ class BatteryReceiver(private val service: ForegroundService) : BroadcastReceive
     }
 
     override fun onReceive(context: Context, intent: Intent) {
+        handleUnplug(intent)
+
         // ignore events while trying to fix charging state, see below
         if (Utils.isChangePending(backOffTime * 2)) {
             return
@@ -172,6 +176,26 @@ class BatteryReceiver(private val service: ForegroundService) : BroadcastReceive
         // service.setNotificationContentText(Utils.getBatteryInfo(service, intent, useFahrenheit))
         service.updateNotification()
         service.removeNotificationSound()
+    }
+
+    /**
+     * The service outlives the charger, so the automatic stats reset can't wait for onDestroy():
+     * run it when the power supply goes away. Does nothing unless the setting is enabled.
+     * Like PowerConnectionReceiver, ignores "unplug" events caused by control file changes.
+     */
+    private fun handleUnplug(intent: Intent) {
+        val plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
+        val unplugged = wasPlugged == true && !plugged
+        wasPlugged = plugged
+        if (!unplugged || !prefs.getBoolean(PrefsFragment.KEY_AUTO_RESET_STATS, false)) {
+            return
+        }
+        if (!prefs.getBoolean(PrefsFragment.KEY_IMMEDIATE_POWER_INTENT_HANDLING, false)
+            && Utils.isChangePending((backOffTime * 2).coerceAtLeast(POWER_CHANGE_TOLERANCE_MS))
+        ) {
+            return
+        }
+        service.autoResetNow()
     }
 
     fun detach(context: Context) {

@@ -2,16 +2,22 @@ package io.github.muntashirakon.bcl
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.Notification
+import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.ServiceInfo
 import android.os.BatteryManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.UserManager
 import android.util.Log
 import android.view.View
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.annotation.WorkerThread
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
@@ -101,8 +107,10 @@ object Utils {
      * with `&&` that skipped the `echo` as well, silently losing the first write
      * of every process. The preparation is therefore run unconditionally with `;`
      * and repeated until a write succeeds. Failures are logged, not swallowed.
+     * [onComplete] is called once the write is finished, with whether the value was confirmed
+     * (the command worked and the file reads back the new value).
      */
-    private fun writeCtrlFile(file: String, newState: String) {
+    internal fun writeCtrlFile(file: String, newState: String, onComplete: ((Boolean) -> Unit)? = null) {
         val write = "echo \"$newState\" > $file && cat $file"
         val command = if (cfInitialized) {
             write
@@ -111,6 +119,7 @@ object Utils {
         }
         Shell.cmd(command).submit { result ->
             val written = result.out.lastOrNull()?.trim()
+            var confirmed = false
             when {
                 !result.isSuccess -> Log.e(
                     TAG, "Failed to write '$newState' to $file: " + result.err.joinToString(separator = " ")
@@ -119,10 +128,90 @@ object Utils {
                     cfInitialized = true
                     if (written != newState) {
                         Log.e(TAG, "Wrote '$newState' to $file but it reads back '$written'")
+                    } else {
+                        confirmed = true
                     }
                 }
             }
+            onComplete?.invoke(confirmed)
         }
+    }
+
+    /**
+     * Starts [service] in the foreground with the type that suits the Android version. The manifest
+     * declares both types. Android 14 wants a type to be stated, and from Android 15 "dataSync"
+     * services are cut off after 6 hours and can't be started from a boot receiver, so only
+     * "specialUse" is used there. Older versions keep using "dataSync".
+     */
+    fun startForeground(service: Service, id: Int, notification: Notification) {
+        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            service.startForeground(id, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        } else if (Build.VERSION.SDK_INT == Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            service.startForeground(
+                id, notification,
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE or ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+            )
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            service.startForeground(id, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+        } else {
+            service.startForeground(id, notification)
+        }
+    }
+
+    /**
+     * Starts [ForegroundService]. Plain startService() is tried first: it works while the app is in
+     * the foreground and, unlike startForegroundService(), doesn't oblige the service to call
+     * startForeground() within seconds (the app crashes if it is stopped again before it gets to).
+     * From the background it throws, and startForegroundService() is used instead.
+     */
+    private fun startMainService(context: Context) {
+        val intent = Intent(context, ForegroundService::class.java)
+        try {
+            context.startService(intent)
+        } catch (e: IllegalStateException) {
+            ContextCompat.startForegroundService(context, intent)
+        }
+    }
+
+    /** False between boot and the first unlock, when credential-encrypted storage is unreadable. */
+    fun isUserUnlocked(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+            return true
+        }
+        return (context.getSystemService(Context.USER_SERVICE) as UserManager).isUserUnlocked
+    }
+
+    /** Preferences that can be read before the first unlock, see [syncDirectBootSettings]. */
+    @RequiresApi(Build.VERSION_CODES.N)
+    fun getDirectBootPrefs(context: Context): SharedPreferences {
+        return context.createDeviceProtectedStorageContext()
+            .getSharedPreferences(Constants.DIRECT_BOOT_PREFS, Context.MODE_PRIVATE)
+    }
+
+    /**
+     * Mirrors what [PreUnlockChargeService] needs to enforce the limit into device-protected
+     * storage. The regular settings are credential-encrypted and unreadable until the first
+     * unlock after a reboot. Called by [App] whenever any setting changes.
+     */
+    @RequiresApi(Build.VERSION_CODES.N)
+    fun syncDirectBootSettings(context: Context) {
+        if (!isUserUnlocked(context)) {
+            return
+        }
+        val settings = getSettings(context)
+        val limit = settings.getInt(LIMIT, Constants.DEFAULT_LIMIT_PC)
+        getDirectBootPrefs(context).edit()
+            .putBoolean(CHARGE_LIMIT_ENABLED, settings.getBoolean(CHARGE_LIMIT_ENABLED, false))
+            .putString(FILE_KEY, getCtrlFileData(context))
+            .putString(CHARGE_ON_KEY, getCtrlEnabledData(context))
+            .putString(CHARGE_OFF_KEY, getCtrlDisabledData(context))
+            .putInt(LIMIT, limit)
+            .putInt(MIN, settings.getInt(MIN, limit - 2))
+            .putBoolean(
+                PrefsFragment.KEY_ENFORCE_CHARGE_LIMIT,
+                getPrefs(context).getBoolean(PrefsFragment.KEY_ENFORCE_CHARGE_LIMIT, true)
+            )
+            .apply()
     }
 
     private var ctrlFiles: List<ControlFile>? = null
@@ -269,7 +358,7 @@ object Utils {
             changeState(context, CHARGE_ON)
         }
         Handler(Looper.getMainLooper()).postDelayed({
-            ContextCompat.startForegroundService(context, Intent(context, ForegroundService::class.java))
+            startMainService(context)
             // display service enabled Toast message if not disabled in settings
             if (!getPrefs(context).getBoolean("hide_toast_on_service_changes", false)) {
                 Toast.makeText(context, R.string.service_enabled, Toast.LENGTH_SHORT).show()

@@ -54,6 +54,18 @@ class ForegroundService : Service() {
         autoResetActive = true
     }
 
+    /**
+     * Runs the automatic battery stats reset now, if the setting is enabled and the limit was
+     * reached since the last reset. Used when the charger is unplugged: the service keeps running
+     * then, so onDestroy() is no longer where this happens.
+     */
+    fun autoResetNow() {
+        if (autoResetActive && prefs.getBoolean(PrefsFragment.KEY_AUTO_RESET_STATS, false)) {
+            autoResetActive = false
+            Utils.resetBatteryStats(this)
+        }
+    }
+
     override fun onCreate() {
         isRunning = true
 
@@ -75,7 +87,7 @@ class ForegroundService : Service() {
             .setSmallIcon(R.drawable.ic_notif_charge)
             .setColor(ContextCompat.getColor(this, R.color.colorPrimary))
             .build()
-        startForeground(notifyID, notification)
+        Utils.startForeground(this, notifyID, notification)
 
         batteryReceiver = BatteryReceiver(this@ForegroundService)
         registerReceiver(batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))

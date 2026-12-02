@@ -108,5 +108,7 @@
         \n- <a href="https://github.com/sriharshaarangi/BatteryChargeLimit">BatteryChargeLimit</a>
     </string>
     <string name="close">Close</string>
+    <string name="pre_unlock_notification_title">Limiting charge until unlocked</string>
+    <string name="fgs_special_use_subtype">Battery management and charge limiting</string>
     <string name="voltage_threshold_title">Voltage Threshold (in mV or µV)</string>
 </resources>

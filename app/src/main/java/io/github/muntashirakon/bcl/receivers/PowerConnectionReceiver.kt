@@ -17,6 +17,9 @@ import io.github.muntashirakon.bcl.settings.PrefsFragment
  * milliseconds where the respective "changes" of the power supply will be ignored.
  *
  * 21/4/17 milux: Changed to avoid service (re)start because of fake power on event
+ *
+ * The service is deliberately NOT stopped when the power supply is disconnected: it keeps
+ * monitoring the battery so the limit and the recharge threshold stay enforced while unplugged.
  */
 
 class PowerConnectionReceiver : BroadcastReceiver() {
@@ -48,10 +51,13 @@ class PowerConnectionReceiver : BroadcastReceiver() {
 
         if (action == Intent.ACTION_POWER_CONNECTED) {
             Log.d(tag, "ACTION_POWER_CONNECTED")
-            Utils.startServiceIfLimitEnabled(context)
+            // The service outlives the charger now, so only start it if it is not running anymore
+            // (avoids a misleading "service enabled" toast on every plug-in).
+            if (!ForegroundService.isRunning) {
+                Utils.startServiceIfLimitEnabled(context)
+            }
         } else if (action == Intent.ACTION_POWER_DISCONNECTED) {
-            Log.d(tag, "ACTION_POWER_DISCONNECTED")
-            Utils.stopService(context, false)
+            Log.d(tag, "ACTION_POWER_DISCONNECTED: service keeps running")
         }
     }
 }

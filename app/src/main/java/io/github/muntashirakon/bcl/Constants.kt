@@ -10,6 +10,9 @@ object Constants {
     const val SETTINGS = "Settings"
     const val SETTINGS_VERSION = "SettingsVersion"
 
+    /** Device-protected storage: readable before the user unlocks the device. */
+    const val DIRECT_BOOT_PREFS = "DirectBoot"
+
     const val FILE_KEY = "ctrl_file"
     const val CHARGE_ON_KEY = "charge_on"
     const val CHARGE_OFF_KEY = "charge_off"
@@ -27,7 +30,6 @@ object Constants {
     const val LIMIT_BY_VOLTAGE = "limit_by_voltage"
     const val DEFAULT_VOLTAGE_LIMIT = "default_voltage_limit"
     const val CUSTOM_VOLTAGE_LIMIT = "custom_voltage_limit"
-//    const val CURRENT_VOLTAGE_LIMIT = "current_voltage_limit"
 
     // ms after reaching limit, where the "unplug" event is recognized as power cut instead of action unplugging
     const val POWER_CHANGE_TOLERANCE_MS: Long = 3000
